@@ -1,0 +1,97 @@
+  <!DOCTYPE html>
+<html lang="en">
+<head>
+  <link rel="icon" type="image/png" href=" image.png"
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>1st Year  Quantum</title>
+  <link rel="stylesheet" href="notes1.css">
+</head>
+<body>
+
+  
+  <nav>
+    <div class="logo">📘 AKTU Notes</div>
+    <ul>
+      <li><a href="notes.html">Home</a></li>
+      <li><a href="Syllabus.html">Syllabus</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="tips.html">Tips</a></li>
+    </ul>
+    <div>
+      <input type="text" placeholder="Search" class="search-box">
+      
+    </div>
+  </nav>
+
+  
+  <h2>1st Year Quantum</h2>
+
+  
+   <div class="container">
+<div class="card">
+   
+  <h3>Mathematics I</h3>
+  <a href=" https://drive.google.com/file/d/1JcGkZN-e-zo7PP-lipoB3ODfppc1Km6b/view?usp=drive_link " class="btn" target="_blank">View Notes</a>
+</div>
+
+<div class="card">
+  
+  <h3>Physics</h3>
+  <a href="https://drive.google.com/file/d/1JgXUBQ6j1-56o15lTXmEuuE8fuzKqjOX/view?usp=drive_link " class="btn" target="_blank">View Notes</a>
+</div>
+
+<div class="card">
+   
+  <h3>Chemistry</h3>
+  <a href="https://drive.google.com/file/d/1JbvwReuX3phGTNSomawH_PGD5gYTimjr/view?usp=drive_link" class="btn" target="_blank">View Notes</a>
+</div>
+
+<div class="card">
+   
+  <h3>Electrical Engineering</h3>
+  <a href=" " class="btn" target="_blank">View Notes</a>
+</div>
+
+<div class="card">
+   
+  <h3>Electronics Engineering</h3>
+  <a href="https://drive.google.com/file/d/1Jv7S448ovacXR6PW-6BltjDw3mb0G2pe/view?usp=drive_link " class="btn" target="_blank">View Notes</a>
+</div>
+
+<div class="card">
+ 
+  <h3>Programming in C</h3>
+  <a href=" https://drive.google.com/file/d/1JieJZXcsbO9L3X9BAn4uk7MZxtxQYUSc/view?usp=drive_link" class="btn" target="_blank">View Notes</a>
+</div>
+
+ 
+ 
+<div class="card">
+   
+  <h3>Mathematics II</h3>
+  <a href=" https://drive.google.com/file/d/1JdoxFVTjwaqadnmQnsZdSHbDfgqRyO3P/view?usp=drive_link" class="btn" target="_blank">View Notes</a>
+</div>
+
+     </div>
+<script src="maths.js"></script>
+<script>
+  const searchBox = document.querySelector(".search-box");
+  const cards = document.querySelectorAll(".card");
+
+  searchBox.addEventListener("keyup", function () {
+    const query = searchBox.value.toLowerCase();
+
+    cards.forEach(card => {
+      const subject = card.querySelector("h3").textContent.toLowerCase();
+      if (subject.includes(query)) {
+        card.style.display = "block";  
+      } else {
+        card.style.display = "none";  
+      }
+    });
+  });
+</script>
+
+</body>
+</html>

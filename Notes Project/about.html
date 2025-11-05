@@ -1,0 +1,187 @@
+  <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About - AKTU Notes</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap');
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      background: linear-gradient(135deg, #e0f7fa, #f1f8e9);
+      color: #333;
+    }
+
+    /* Navbar */
+    nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 15px 40px;
+      background: #fff;
+      border-bottom: 1px solid #ddd;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    }
+
+    nav .logo {
+      font-size: 20px;
+      font-weight: 600;
+      color: #0077ff;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 25px;
+    }
+
+    nav ul li a {
+      text-decoration: none;
+      font-weight: 500;
+      color: #333;
+      transition: color 0.3s;
+    }
+
+    nav ul li a:hover {
+      color: #0077ff;
+    }
+
+    .search-box {
+      padding: 6px 12px;
+      border: 1px solid #ccc;
+      border-radius: 20px;
+      outline: none;
+    }
+
+    /* About Section */
+    .about-container {
+      max-width: 1000px;
+      margin: 50px auto;
+      padding: 30px;
+      background: rgba(255, 255, 255, 0.9);
+      border-radius: 16px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+
+    h1 {
+      text-align: center;
+      font-size: 32px;
+      font-weight: 600;
+      margin-bottom: 20px;
+      color: #0b79d0;
+    }
+
+    h2 {
+      font-size: 22px;
+      margin-top: 25px;
+      margin-bottom: 10px;
+      color: #27ae60;
+    }
+
+    p, ul {
+      line-height: 1.8;
+      font-size: 16px;
+      color: #444;
+    }
+
+    ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    ul li {
+      margin-bottom: 10px;
+    }
+
+    ul li::before {
+      content: "✔️ ";
+      margin-right: 6px;
+    }
+
+    .highlight {
+      margin-top: 30px;
+      font-weight: 600;
+      text-align: center;
+      font-size: 18px;
+      color: #333;
+    }
+
+    footer {
+      margin-top: 40px;
+      text-align: center;
+      padding: 15px;
+      background: #fff;
+      border-top: 1px solid #ddd;
+      font-size: 14px;
+      color: #666;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav>
+    <div class="logo">📘 AKTU Notes</div>
+    <ul>
+      <li><a href="notes.html">Home</a></li>
+      <li><a href="about.html" style="color:#0077ff;">About</a></li>
+       
+    </ul>
+    <input type="text" class="search-box" placeholder="Search notes...">
+  </nav>
+
+  <!-- About Section -->
+  <div class="about-container">
+    <h1>About AKTU Notes</h1>
+    <p>
+      Welcome to <strong>AKTU Notes</strong> – your one-stop platform for B.Tech students of
+      Dr. A.P.J. Abdul Kalam Technical University (AKTU). We aim to make learning
+      simpler by providing well-organized notes, important questions, and resources
+      for all <strong>4 years and all branches</strong>.
+    </p>
+
+    <h2>What We Offer</h2>
+    <ul>
+      <li>Semester-wise notes for all core subjects</li>
+      <li>Previous Year Question Papers (PYQs)</li>
+      <li>Quantum series and quick revision guides</li>
+      <li>Exam preparation tips & tricks</li>
+    </ul>
+
+    <h2>Our Mission</h2>
+    <p>
+      Our mission is to help students <strong>save time</strong> and
+      <strong>study smart</strong>. With easy-to-access resources, you can focus
+      on understanding concepts rather than just collecting study material.
+    </p>
+
+    <h2>Why Choose Us?</h2>
+    <p>
+      ✨ <strong>Free Access:</strong> All resources are available for free. <br>
+      ✨ <strong>Organized Content:</strong> Everything is arranged year-wise & subject-wise. <br>
+      ✨ <strong>Student-Friendly:</strong> Designed by students, for students. <br>
+    </p>
+
+    <p class="highlight">
+      Together, let’s make exam preparation easier and more effective! 🚀
+    </p>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    © 2025 AKTU Notes | Made by Students for Students
+  </footer>
+
+</body>
+</html>

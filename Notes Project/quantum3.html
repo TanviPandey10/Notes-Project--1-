@@ -1,0 +1,94 @@
+  <!DOCTYPE html>
+<html lang="en">
+<head>
+  <link rel="icon" type="image/png" href=" image.png"
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>3rd Year  Quantum</title>
+  <link rel="stylesheet" href="notes2.css">
+</head>
+<body>
+
+  
+  <nav>
+    <div class="logo">📘 AKTU Notes</div>
+    <ul>
+      <li><a href="notes.html">Home</a></li>
+      <li><a href="Syllabus.html">Syllabus</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="tips.html">Tips</a></li>
+    </ul>
+    <div>
+      <input type="text" placeholder="Search" class="search-box">
+      >
+    </div>
+  </nav>
+
+  
+  <h2>3rd Year  Quantum</h2>
+
+   
+   <div class="container">
+ 
+<div class="card">
+  
+  <h3>ML Technique</h3>
+  <a href="https://drive.google.com/file/d/1t_6l_7znQYMkdPJi0En-CFDgM5Fmoiwv/view?usp=drive_link " class="btn" target="_blank">View Notes</a>
+</div>
+
+<div class="card">
+   
+  <h3>Computer Network</h3>
+  <a href=" https://drive.google.com/file/d/1kkNOEWEoZ1xdR-fA3dU_Gy7EOvfsomsq/view?usp=drive_link" class="btn" target="_blank">View Notes</a>
+</div>
+
+
+<div class="card">
+   
+  <h3>DAA</h3>
+  <a href="https://drive.google.com/file/d/15i6sUfZ45kiAuPjW2zjp8twkqJ02nEfj/view?usp=drive_link " class="btn" target="_blank">View Notes</a>
+</div>
+
+<div class="card">
+ 
+  <h3> Constitution</h3>
+  <a href="https://drive.google.com/file/d/1E89NyQ5WJ3gATxvOCdt4sw5pew2GK1fb/view?usp=drive_link  " class="btn" target="_blank">View Notes</a>
+</div>
+
+<div class="card">
+ 
+  <h3>Data Warehousing and Data Mining</h3>
+  <a href="https://drive.google.com/file/d/1yPkHAqU_wk5pkAQWgrl1RUj5Z4Krb2P-/view?usp=drive_link " class="btn" target="_blank">View Notes</a>
+</div>
+
+<div class="card">
+   
+  <h3>DBMS</h3>
+  <a href="https://drive.google.com/file/d/15zeru_A6GxphYCvCi9FkdCerJoq9UM7V/view?usp=drive_link " class="btn" target="_blank">View Notes</a>
+</div>
+
+ 
+  
+
+     </div>
+     <script>
+  const searchBox = document.querySelector(".search-box");
+  const cards = document.querySelectorAll(".card");
+
+  searchBox.addEventListener("keyup", function () {
+    const query = searchBox.value.toLowerCase();
+
+    cards.forEach(card => {
+      const subject = card.querySelector("h3").textContent.toLowerCase();
+      if (subject.includes(query)) {
+        card.style.display = "block";  
+      } else {
+        card.style.display = "none";  
+      }
+    });
+  });
+</script>
+
+
+</body>
+</html>

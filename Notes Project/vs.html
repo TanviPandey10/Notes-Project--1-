@@ -1,0 +1,105 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>AI Text Summarizer + Voice</title>
+  <style>
+    body {
+      font-family: "Segoe UI", sans-serif;
+      background: #f5f7fa;
+      margin: 0;
+      padding: 50px;
+      text-align: center;
+    }
+    h1 {
+      color: #2c3e50;
+      margin-bottom: 20px;
+    }
+    textarea {
+      width: 80%;
+      height: 180px;
+      padding: 10px;
+      font-size: 16px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      resize: none;
+      outline: none;
+    }
+    button {
+      background-color: #3498db;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      margin-top: 20px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 16px;
+      transition: background 0.2s ease;
+    }
+    button:hover {
+      background-color: #2980b9;
+    }
+    #output {
+      margin-top: 30px;
+      font-size: 18px;
+      color: #333;
+      width: 80%;
+      margin-left: auto;
+      margin-right: auto;
+      text-align: left;
+      background: #fff;
+      border-radius: 8px;
+      padding: 20px;
+      box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.1);
+    }
+  </style>
+</head>
+
+<body>
+  <h1>🧠 AI Text Summarizer + Voice</h1>
+  <textarea id="inputText" placeholder="Enter text you want to summarize..."></textarea><br />
+  <button id="summarizeBtn">Summarize & Speak</button>
+
+  <div id="output"></div>
+
+  <script>
+    document.getElementById("summarizeBtn").addEventListener("click", async () => {
+      const text = document.getElementById("inputText").value.trim();
+      const output = document.getElementById("output");
+
+      if (!text) {
+        alert("Please enter some text first!");
+        return;
+      }
+
+      output.innerHTML = "<p>⏳ Summarizing, please wait...</p>";
+
+      try {
+        const res = await fetch("http://localhost:5600/api/summarize", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ text }),
+        });
+
+        const data = await res.json();
+        const summary = data.summary || "No summary generated.";
+
+        output.innerHTML = `<h3>📝 Summary:</h3><p>${summary}</p>`;
+
+        // 🔊 Speak the summary aloud
+        const utterance = new SpeechSynthesisUtterance(summary);
+        utterance.lang = "en-US";
+        utterance.rate = 1;
+        utterance.pitch = 1;
+        window.speechSynthesis.speak(utterance);
+      } catch (err) {
+        console.error("Error:", err);
+        output.innerHTML = "<p style='color:red;'>❌ Error summarizing text.</p>";
+      }
+    });
+  </script>
+</body>
+</html>
+
+
+

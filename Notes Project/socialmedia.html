@@ -1,0 +1,81 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+  <link rel="icon" type="image/png" href=" image.png"
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Social Media Notes</title>
+  <link rel="stylesheet" href="notes2.css">
+</head>
+<body>
+
+   
+  <nav>
+    <div class="logo">📘 AKTU Notes</div>
+    <ul>
+      <li><a href="notes.html">Home</a></li>
+      <li><a href="Syllabus.html">Syllabus</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="tips.html">Tips</a></li>
+    </ul>
+    <div>
+      <input type="text" placeholder="Search" class="search-box">
+       
+    </div>
+  </nav>
+
+   
+  <h2>Social Media</h2>
+
+   
+   <div class="container">
+ <div class="card">
+  <h3>Unit I</h3>
+  <a href="https://drive.google.com/file/d/1KrR8O1jY8cVOO20MHftILcBbEV8IbSn6/view?usp=drive_link " 
+     class="btn" target="_blank">View Notes</a>
+</div>
+
+<div class="card">
+  
+  <h3>Unit II</h3>
+  <a href="https://drive.google.com/file/d/1ktN7pOpiC3FkhX8ui-Gzebx70FrdcK2T/view?usp=drive_link" class="btn" target="_blank">View Notes</a>
+</div>
+
+<div class="card">
+   
+  <h3>Unit III</h3>
+  <a href="https://drive.google.com/file/d/18vIZtntasYRm7ZUGL3wSOtZ6DGJ0D40k/view?usp=drive_link" class="btn" target="_blank">View Notes</a>
+</div>
+<div class="card">
+   
+  <h3>Unit IV</h3>
+  <a href="https://drive.google.com/file/d/1uVetB94KUqHVEk2asTzLVRUbHSbHRZPT/view?usp=drive_link" class="btn" target="_blank">View Notes</a>
+</div>
+
+<div class="card">
+   
+  <h3>Unit V</h3>
+  <a href="https://drive.google.com/file/d/1INHROHnakhTk5F6Fiq1SnRzBsinsCU5f/view?usp=drive_link" class="btn" target="_blank">View Notes</a>
+</div>
+
+     </div>
+<script>
+  const searchBox = document.querySelector(".search-box");
+  const cards = document.querySelectorAll(".card");
+
+  searchBox.addEventListener("keyup", function () {
+    const query = searchBox.value.toLowerCase();
+
+    cards.forEach(card => {
+      const subject = card.querySelector("h3").textContent.toLowerCase();
+      if (subject.includes(query)) {
+        card.style.display = "block";  
+      } else {
+        card.style.display = "none";  
+      }
+    });
+  });
+</script>
+
+</body>
+</html>

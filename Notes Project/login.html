@@ -1,0 +1,169 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login / Signup - AKTU Notes</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f7fa;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    .auth-container {
+      background: white;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+      width: 350px;
+      text-align: center;
+    }
+
+    h2 {
+      color: #1e88e5;
+    }
+
+    input {
+      width: 90%;
+      padding: 10px;
+      margin: 10px 0;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-size: 14px;
+    }
+
+    button {
+      background-color: #1e88e5;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 15px;
+      margin-top: 10px;
+    }
+
+    button:hover {
+      background-color: #1565c0;
+    }
+
+    .toggle-link {
+      color: #1e88e5;
+      text-decoration: none;
+      font-size: 14px;
+      display: block;
+      margin-top: 10px;
+    }
+
+    .success {
+      color: green;
+      font-size: 14px;
+      margin-top: 10px;
+    }
+
+    .error {
+      color: red;
+      font-size: 14px;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+  <div class="auth-container">
+    <h2 id="form-title">Sign Up</h2>
+
+    <!-- Signup/Login Form -->
+    <div id="signup-form">
+      <input type="text" id="username" placeholder="Username" required /><br />
+      <input type="email" id="email" placeholder="Email" required /><br />
+      <input type="password" id="password" placeholder="Password" required /><br />
+      <button id="submit-btn">Sign Up</button>
+      <p class="message" id="message"></p>
+      <a href="#" class="toggle-link" id="toggle-link">Already have an account? Login</a>
+    </div>
+  </div>
+
+  <script>
+    const formTitle = document.getElementById("form-title");
+    const submitBtn = document.getElementById("submit-btn");
+    const toggleLink = document.getElementById("toggle-link");
+    const message = document.getElementById("message");
+
+    let isLogin = false;
+    const API_URL = "http://localhost:5600/api"; // Backend base URL
+
+    toggleLink.addEventListener("click", (e) => {
+      e.preventDefault();
+      isLogin ? showSignupForm() : showLoginForm();
+    });
+
+    function showLoginForm() {
+      formTitle.textContent = "Login";
+      submitBtn.textContent = "Login";
+      toggleLink.textContent = "Don't have an account? Sign Up";
+      isLogin = true;
+    }
+
+    function showSignupForm() {
+      formTitle.textContent = "Sign Up";
+      submitBtn.textContent = "Sign Up";
+      toggleLink.textContent = "Already have an account? Login";
+      isLogin = false;
+    }
+
+    submitBtn.addEventListener("click", async () => {
+      const username = document.getElementById("username").value.trim();
+      const email = document.getElementById("email").value.trim();
+      const password = document.getElementById("password").value.trim();
+
+      if (!email || !password || (!isLogin && !username)) {
+        message.textContent = "Please fill all fields.";
+        message.className = "error";
+        return;
+      }
+
+      try {
+        const endpoint = isLogin ? `${API_URL}/login` : `${API_URL}/signup`;
+
+        const bodyData = isLogin
+          ? { email, password }
+          : { username, email, password };
+
+        const res = await fetch(endpoint, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(bodyData),
+        });
+
+        const data = await res.json();
+
+        if (res.ok) {
+          message.textContent = data.message;
+          message.className = "success";
+
+          if (isLogin) {
+            setTimeout(() => {
+              window.location.href = "notes.html"; // Redirect page
+            }, 1500);
+          } else {
+            showLoginForm();
+          }
+        } else {
+          message.textContent = data.message || "Something went wrong.";
+          message.className = "error";
+        }
+      } catch (err) {
+        console.error(err);
+        message.textContent = "⚠️ Server not reachable. Make sure backend is running.";
+        message.className = "error";
+      }
+    });
+  </script>
+</body>
+</html>
+

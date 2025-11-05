@@ -1,0 +1,91 @@
+  <!DOCTYPE html>
+<html lang="en">
+<head>
+  <link rel="icon" type="image/png" href=" image.png"
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Syllabus</title>
+  <link rel="stylesheet" href="notes2.css">
+</head>
+<body>
+
+   
+  <nav>
+    <div class="logo">📘 AKTU Notes</div>
+    <ul>
+      <li><a href="notes.html">Home</a></li>
+      <li><a href="Syllabus.html">Syllabus</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="tips.html">Tips</a></li>
+    </ul>
+    <div>
+      <input type="text" placeholder="Search" class="search-box">
+      
+    </div>
+  </nav>
+
+   
+  <h2>Syllabus All Years</h2>
+
+   
+   <div class="container">
+<div class="card">
+   
+  <h3>1st Year </h3>
+  <a href="https://drive.google.com/file/d/1391kkCqPIy0MYQkySljdaqZhJcxffcII/view?usp=drive_link " class="btn" target="_blank">View Notes</a>
+</div>
+
+<div class="card">
+  
+  <h3>2nd Year </h3>
+  <a href="https://drive.google.com/file/d/1FP0Fgjwi9wIreMXyCRWa_Ob8dRauBRjq/view?usp=drive_link" class="btn" target="_blank">View Notes</a>
+</div>
+
+<div class="card">
+   
+  <h3>3rd Year </h3>
+  <a href="https://drive.google.com/file/d/12uLAIIcdAEDXIW8J-6dcRAIBgqGAmJlO/view?usp=drive_link" class="btn" target="_blank">View Notes</a>
+</div>
+
+<div class="card">
+   
+  <h3>4th Year AIDS</h3>
+  <a href="https://drive.google.com/file/d/19IoldZPpn21L8mE3jWk9DjfUxQFJNYyL/view?usp=sharing" class="btn" target="_blank">View Notes</a>
+</div>
+<div class="card">
+   
+  <h3>4th Year AIML</h3>
+  <a href="https://drive.google.com/file/d/1stxFgyxpUmVooBNJ_2fpZBiC_spH3bD-/view?usp=drive_link " class="btn" target="_blank">View Notes</a>
+</div>
+<div class="card">
+   
+  <h3>4th Year CSE</h3>
+  <a href="https://drive.google.com/file/d/1trxPsoG-DSnqbSYmVvrYpGsmK-aYpjRn/view?usp=drive_link  " class="btn" target="_blank">View Notes</a>
+</div>
+<div class="card">
+   
+  <h3>4th Year DS</h3>
+  <a href="https://drive.google.com/file/d/1oZ3bTBThWA_3gje2_93SU5g1x2rtHx5E/view?usp=drive_link  " class="btn" target="_blank">View Notes</a>
+</div>
+
+     </div>
+<script>
+  const searchBox = document.querySelector(".search-box");
+  const cards = document.querySelectorAll(".card");
+
+  searchBox.addEventListener("keyup", function () {
+    const query = searchBox.value.toLowerCase();
+
+    cards.forEach(card => {
+      const subject = card.querySelector("h3").textContent.toLowerCase();
+      if (subject.includes(query)) {
+        card.style.display = "block";  
+      } else {
+        card.style.display = "none";  
+      }
+    });
+  });
+</script>
+
+</body>
+</html>
