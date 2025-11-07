@@ -1,0 +1,164 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Notes Quality Checker</title>
+  <link rel="stylesheet" href="notes.css" />
+  <style>
+    body {
+      background: linear-gradient(135deg, #e0f7fa, #f1f8e9);
+      font-family: 'Poppins', sans-serif;
+      color: #333;
+      padding: 40px;
+    }
+
+    .checker-container {
+      max-width: 600px;
+      margin: auto;
+      background: #fff;
+      padding: 30px;
+      border-radius: 16px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      text-align: center;
+    }
+
+    h2 {
+      font-size: 28px;
+      margin-bottom: 20px;
+      color: #0077ff;
+    }
+
+    textarea {
+      width: 100%;
+      height: 180px;
+      padding: 12px;
+      font-size: 14px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      resize: vertical;
+      margin-bottom: 20px;
+    }
+
+    button {
+      background: linear-gradient(to right, #42a5f5, #5c6bc0);
+      border: none;
+      padding: 10px 20px;
+      color: white;
+      font-weight: 500;
+      border-radius: 30px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      transform: scale(1.05);
+      background: linear-gradient(to right, #5c6bc0, #42a5f5);
+    }
+
+    #result {
+      margin-top: 30px;
+      font-size: 18px;
+      font-weight: 500;
+      white-space: pre-line;
+    }
+
+    #visual-feedback {
+      margin-top: 20px;
+    }
+
+    .progress-bar {
+      width: 100%;
+      background: #eee;
+      border-radius: 10px;
+      overflow: hidden;
+      height: 20px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      transition: width 0.5s ease;
+    }
+
+    .feedback-emoji {
+      font-size: 24px;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="checker-container">
+    <h2>Notes Quality Checker</h2>
+    <p>Paste your note below to check its quality.</p>
+
+    <textarea id="noteInput" placeholder="Paste your note here..."></textarea>
+    <button onclick="checkQuality()">Check Quality</button>
+
+    <div id="result"></div>
+    <div id="visual-feedback"></div>
+  </div>
+
+  <script>
+    async function checkQuality() {
+      const note = document.getElementById("noteInput").value.trim();
+      const resultDiv = document.getElementById("result");
+      const visualDiv = document.getElementById("visual-feedback");
+
+      if (!note) {
+        resultDiv.textContent = "Please enter a note first.";
+        resultDiv.style.color = "#e53935";
+        visualDiv.innerHTML = "";
+        return;
+      }
+
+      resultDiv.textContent = "Analyzing note quality...";
+      resultDiv.style.color = "#333";
+      visualDiv.innerHTML = "";
+
+      try {
+        const response = await fetch("http://localhost:5000/predict", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ note }),
+        });
+
+        const data = await response.json();
+
+        if (data.predicted_quality !== undefined) {
+          const score = data.predicted_quality;
+          resultDiv.textContent = `Quality Score: ${score} / 100`;
+
+          // Determine feedback visuals
+          let color = "#2e7d32", emoji = "👍", message = "Excellent!";
+          if (score < 75) {
+            color = "#fb8c00"; emoji = "😐"; message = "Needs improvement.";
+          }
+          if (score < 50) {
+            color = "#e53935"; emoji = "👎"; message = "Poor quality.";
+          }
+
+          resultDiv.style.color = color;
+
+          visualDiv.innerHTML = `
+            <div class="progress-bar">
+              <div class="progress-fill" style="width: ${score}%; background: ${color};"></div>
+            </div>
+            <div class="feedback-emoji">${emoji} ${message}</div>
+          `;
+        } else {
+          resultDiv.textContent = "Error: " + (data.error || "Unknown issue.");
+          resultDiv.style.color = "#e53935";
+          visualDiv.innerHTML = "";
+        }
+      } catch (error) {
+        resultDiv.textContent = "Server error. Please try again.";
+        resultDiv.style.color = "#e53935";
+        visualDiv.innerHTML = "";
+      }
+    }
+  </script>
+
+</body>
+</html>
+

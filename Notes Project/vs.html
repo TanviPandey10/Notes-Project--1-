@@ -30,7 +30,7 @@
       color: white;
       border: none;
       padding: 10px 20px;
-      margin-top: 20px;
+      margin: 10px;
       border-radius: 8px;
       cursor: pointer;
       font-size: 16px;
@@ -58,11 +58,15 @@
 <body>
   <h1>🧠 AI Text Summarizer + Voice</h1>
   <textarea id="inputText" placeholder="Enter text you want to summarize..."></textarea><br />
-  <button id="summarizeBtn">Summarize & Speak</button>
+  <button id="summarizeBtn">Summarize</button>
+  <button id="speakBtn">Speak</button>
+  <button id="stopBtn">Stop</button>
 
   <div id="output"></div>
 
   <script>
+    let currentSummary = "";
+
     document.getElementById("summarizeBtn").addEventListener("click", async () => {
       const text = document.getElementById("inputText").value.trim();
       const output = document.getElementById("output");
@@ -82,20 +86,29 @@
         });
 
         const data = await res.json();
-        const summary = data.summary || "No summary generated.";
-
-        output.innerHTML = `<h3>📝 Summary:</h3><p>${summary}</p>`;
-
-        // 🔊 Speak the summary aloud
-        const utterance = new SpeechSynthesisUtterance(summary);
-        utterance.lang = "en-US";
-        utterance.rate = 1;
-        utterance.pitch = 1;
-        window.speechSynthesis.speak(utterance);
+        currentSummary = data.summary || "No summary generated.";
+        output.innerHTML = `<h3>📝 Summary:</h3><p>${currentSummary}</p>`;
       } catch (err) {
         console.error("Error:", err);
         output.innerHTML = "<p style='color:red;'>❌ Error summarizing text.</p>";
       }
+    });
+
+    document.getElementById("speakBtn").addEventListener("click", () => {
+      if (!currentSummary) {
+        alert("Please summarize text first!");
+        return;
+      }
+
+      const utterance = new SpeechSynthesisUtterance(currentSummary);
+      utterance.lang = "en-US";
+      utterance.rate = 1;
+      utterance.pitch = 1;
+      window.speechSynthesis.speak(utterance);
+    });
+
+    document.getElementById("stopBtn").addEventListener("click", () => {
+      window.speechSynthesis.cancel();
     });
   </script>
 </body>

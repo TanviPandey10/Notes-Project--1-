@@ -1,4 +1,4 @@
- <!DOCTYPE html>
+  <!DOCTYPE html>
 <html lang="en">
 <head>
   <link rel="icon" type="image/png" href=" image.png">
@@ -24,6 +24,9 @@
       <input type="text" placeholder="Search" class="search-box">
     </div>
   </nav>
+ 
+
+
 
   <h2>Download Notes</h2>
   <div class="container">
@@ -57,22 +60,30 @@
   </div>
 
   <h2>Extra Material</h2>
-  <div class="container">
-    <div class="card">
-      <img src="https://img.icons8.com/ios-filled/100/42a5f5/atom-editor.png" alt="Quantum">
-      <h3>Quantum</h3>
-      <p>Download Here</p>
-       <button id="quantum-btn" onclick="window.location.href='quantum.html'">Download</button>
-    </div>
-
-    <div class="card">
-      <img src="https://img.icons8.com/ios-filled/100/5c6bc0/todo-list.png" alt="PYQs">
-      <h3>PYQs</h3>
-      <p>Download Here</p>
-     <button id="pyq-btn" onclick="window.location.href='pyq.html'">Download</button>
-    </div>
+<div class="container">
+  <div class="card">
+    <img src="https://img.icons8.com/ios-filled/100/42a5f5/atom-editor.png" alt="Quantum">
+    <h3>Quantum</h3>
+    <p>Download Here</p>
+    <button id="quantum-btn" onclick="window.location.href='quantum.html'">Download</button>
   </div>
 
+  <div class="card">
+    <img src="https://img.icons8.com/ios-filled/100/5c6bc0/todo-list.png" alt="PYQs">
+    <h3>PYQs</h3>
+    <p>Download Here</p>
+    <button id="pyq-btn" onclick="window.location.href='pyq.html'">Download</button>
+  </div>
+
+  <div class="card">
+    <img src="https://img.icons8.com/ios-filled/100/ef6c00/artificial-intelligence.png" alt="Quality Checker">
+    <h3>Notes Quality Checker</h3>
+    <p>Check your note's quality</p>
+    <button id="quality-btn" onclick="window.location.href='quality.html'">Try Now</button>
+  </div>
+</div>
+
+  
   <!-- Chatbot Widget -->
   <div id="chatbot-container">
     <button id="chatbot-btn">Preparation Bot</button>
@@ -240,6 +251,20 @@
       border-radius: 3px;
     }
   </style>
+    <script>
+  const searchBox = document.querySelector(".search-box");
+  const cards = document.querySelectorAll(".card");
+
+  searchBox.addEventListener("input", function () {
+    const query = searchBox.value.toLowerCase();
+
+    cards.forEach(card => {
+      const text = card.textContent.toLowerCase();
+      card.style.display = text.includes(query) ? "block" : "none";
+    });
+  });
+</script>
+
 
 </body>
 </html>
